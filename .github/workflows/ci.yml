@@ -1,0 +1,25 @@
+name: Verify Cyclic p-SNF
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: pip install sympy numpy
+      - name: Verify GLN.7 (Sharp Minimal Precision & Rank Certificates)
+        run: python verify_gln7.py
+      - name: Verify GLN.8 (Unit-Pivot Deletion & Diagonal Ideal Compression)
+        run: python verify_gln8.py
+      - name: Verify GLN.9 (Arbitrary Cyclic Groups C_n)
+        run: python verify_cn.py
